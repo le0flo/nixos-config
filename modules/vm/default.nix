@@ -49,7 +49,7 @@ in {
     console.keyMap = "it";
 
     environment = {
-      shellAliases."nrs" = "nixos-rebuild switch --flake ~/nixos-config#vm-${hostName}";
+      shellAliases."nrs" = "nixos-rebuild switch --flake ~/nixos-config#vm-${hostName}-${system}";
       systemPackages = with pkgs; [
         git
         htop
