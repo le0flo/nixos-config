@@ -9,7 +9,7 @@
 (ido-everywhere 1)
 
 ;; Theme
-(load-theme 'modus-operandi-tinted t)
+(load-theme 'wombat t)
 
 ;; Fonts
 (set-face-attribute 'default nil

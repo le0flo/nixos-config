@@ -54,12 +54,12 @@
   MoveToWorkspace8Key = "Shift+Mod4+8";
   MoveToWorkspace9Key = "Shift+Mod4+9";
 
-  ClipTitleFont = "GoMono Nerd Font,sans serif:bold:pixelsize=10";
-  IconTitleFont = "GoMono Nerd Font,sans serif:pixelsize=9";
-  LargeDisplayFont = "GoMono Nerd Font,sans serif:pixelsize=24";
-  MenuTextFont = "GoMono Nerd Font,sans serif:pixelsize=12";
-  MenuTitleFont = "GoMono Nerd Font,sans serif:bold:pixelsize=12";
-  WindowTitleFont = "GoMono Nerd Font,sans serif:weight=200:pixelsize=12";
+  ClipTitleFont = "DejaVu Sans,sans serif:bold:pixelsize=10";
+  IconTitleFont = "DejaVu Sans,sans serif:pixelsize=10";
+  LargeDisplayFont = "DejaVu Sans,sans serif:pixelsize=24";
+  MenuTextFont = "DejaVu Sans,sans serif:pixelsize=12";
+  MenuTitleFont = "DejaVu Sans,sans serif:bold:pixelsize=12";
+  WindowTitleFont = "DejaVu Sans,sans serif:bold:pixelsize=12";
 
   IconPath = (
     "*windowmaker*/share/WindowMaker/Icons",

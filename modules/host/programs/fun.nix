@@ -22,6 +22,7 @@ in {
         cmatrix
         cowsay
         fastfetch
+        pfetch
         sl
       ];
 
@@ -85,7 +86,6 @@ in {
       environment.systemPackages = with pkgs; [
         catclock
         xeyes
-        xsnow
       ];
     })
   ]);
