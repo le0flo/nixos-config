@@ -73,6 +73,11 @@ stdenv.mkDerivation (finalAttrs: {
     --replace-fail \
     'NSString *TerminalWindowNoMoreActiveWindowsNotification;' \
     'extern NSString *TerminalWindowNoMoreActiveWindowsNotification;'
+
+  substituteInPlace TerminalView.m \
+    --replace-fail \
+    'if ([s length]==1 && ([e modifierFlags]&NSShiftKeyMask))' \
+    'if ([e keyCode]==133) return; if ([s length]==1 && ([e modifierFlags]&NSShiftKeyMask))'
   '';
 
   meta = {
