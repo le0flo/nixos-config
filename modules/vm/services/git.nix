@@ -40,8 +40,8 @@ in {
           root-title = "Archivio progetti";
           root-desc = ''Una interfaccia per visualizzare tutti i miei progetti'';
           strict-export = "git-daemon-export-ok";
-          favicon = ./git.png;
-          logo = ./git.png;
+          favicon = toString ./git.png;
+          logo = toString ./git.png;
         };
       };
 
