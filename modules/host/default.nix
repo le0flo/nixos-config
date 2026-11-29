@@ -1,4 +1,4 @@
-{config, customLib, lib, pkgs, ...}:
+{config, customLib, hostName, lib, pkgs, ...}:
 
 let
   inherit (builtins) mapAttrs;
@@ -8,7 +8,8 @@ let
     mkAttrSubOption
     mkBoolOption
     mkListOption
-    mkPkgsOption;
+    mkPkgsOption
+    mkStrOption;
 
   inherit (lib)
     flatten
@@ -36,6 +37,7 @@ in {
   ];
 
   options.hostConfig = {
+    configPath = mkStrOption "Location of the nixos config" "~/nixos-config";
     users = mkAttrSubOption userOpts "Set of users" {};
     hjem = mkListOption types.attrs "Attributes for all the hjem configurations" [];
     secrets = mkAttrOption "Set of agenix secrets" {};
@@ -47,6 +49,8 @@ in {
 
       identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
     };
+
+    environment.shellAliases."nrs" = "sudo nixos-rebuild switch --flake ${cfg.configPath}#host-${hostName}";
 
     hjem.users = mapAttrs (x: y: mkMerge (flatten ([{
       directory = "/home/${x}";

@@ -1,4 +1,4 @@
-{config, hostName, self, ...}:
+{config, self, ...}:
 
 let
   inherit (config.nixpkgs.hostPlatform) system;

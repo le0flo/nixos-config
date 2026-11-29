@@ -48,11 +48,14 @@ in {
 
     console.keyMap = "it";
 
-    environment.systemPackages = with pkgs; [
-      git
-      htop
-      tcpdump
-    ];
+    environment = {
+      shellAliases."nrs" = "nixos-rebuild switch --flake ~/nixos-config#vm-${hostName}";
+      systemPackages = with pkgs; [
+        git
+        htop
+        tcpdump
+      ];
+    };
 
     users = {
       groups = mapAttrs (x: y: { gid = mkForce y.id; }) cfg.groups;

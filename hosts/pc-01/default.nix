@@ -111,5 +111,7 @@ in {
       owner = "systemd-network";
       group = "systemd-network";
     };
+
+    configPath = "~/Projects/nixos-config";
   };
 }
