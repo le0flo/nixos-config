@@ -41,7 +41,6 @@ in {
           root-desc = ''Una interfaccia per visualizzare tutti i miei progetti'';
           strict-export = "git-daemon-export-ok";
           favicon = "/git.png";
-          logo = "/git.png";
         };
       };
 
@@ -59,7 +58,7 @@ in {
       nginx.virtualHosts."cgit" = {
         serverName = "_";
         listen = [{ addr = "0.0.0.0"; port = cfg.webPort; }];
-        locations."= /git.png".alias = toString ./git.png;
+        locations."= /git.png".alias = "${./git.png}";
       };
 
       openssh.ports = [
