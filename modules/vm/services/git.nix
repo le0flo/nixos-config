@@ -9,6 +9,12 @@ let
   inherit (lib) mkIf;
 
   cfg = config.vmConfig.services.git;
+
+  cgitWithLogo = pkgs.cgit.overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + ''
+    cp ${./git.png} $out/cgit/git.png
+    '';
+  });
 in {
   options.vmConfig.services.git = {
     enable = mkBoolOption "Enable the gitolite and cgit servers" false;
@@ -24,6 +30,7 @@ in {
     services = {
       cgit."main" = {
         enable = true;
+        package = cgitWithLogo;
         user = "git";
         group = "git";
 
@@ -40,8 +47,8 @@ in {
           root-title = "Archivio progetti";
           root-desc = ''Una interfaccia per visualizzare tutti i miei progetti'';
           strict-export = "git-daemon-export-ok";
-          favicon = toString ./git.png;
-          logo = toString ./git.png;
+          favicon = "/cgit/git.png";
+          logo = "/cgit/git.png";
         };
       };
 
