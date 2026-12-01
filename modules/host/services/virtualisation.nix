@@ -26,7 +26,10 @@ in {
       virtualisation = {
         libvirtd = {
           enable = true;
-          qemu.vhostUserPackages = [ pkgs.virtiofsd ];
+          qemu = {
+            swtpm.enable = true;
+            vhostUserPackages = [ pkgs.virtiofsd ];
+          };
         };
         lxc.enable = true;
         spiceUSBRedirection.enable = true;
