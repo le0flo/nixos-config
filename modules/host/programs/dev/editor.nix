@@ -30,7 +30,10 @@ in {
 
   config = mkIf dev.enable (mkMerge [
     (mkIf cfg.acme {
-      environment.systemPackages = [ pkgs.plan9port ];
+      environment.systemPackages = with pkgs; [
+        plan9port
+        (scripts.override { withGui = true; })
+      ];
     })
     (mkIf cfg.emacs {
       environment.systemPackages = with pkgs; [
