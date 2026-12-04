@@ -9,8 +9,10 @@ let
 
   inherit (inputs)
     agenix
+    chaotic
     disko
     hjem
+    lanzaboote
     nixos-secrets-host
     nixpkgs
     self;
@@ -31,9 +33,11 @@ in listToAttrs (map (x: {
     };
 
     modules = [
-      disko.nixosModules.default
       agenix.nixosModules.default
+      chaotic.nixosModules.default
+      disko.nixosModules.default
       hjem.nixosModules.default
+      lanzaboote.nixosModules.lanzaboote
       self.nixosModules.host
       ./${x}
     ]

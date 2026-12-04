@@ -1,4 +1,4 @@
-{config, lib, modulesPath, pkgs, ...}:
+{lib, modulesPath, pkgs, ...}:
 
 {
   imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
@@ -15,25 +15,29 @@
     intel-gpu-tools.enable = true;
     nvidia = {
       open = false;
-      package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+      branch = "legacy_580";
     };
   };
+
+  environment.systemPackages = with pkgs; [
+    efibootmgr
+    sbctl
+  ];
 
   boot = {
     binfmt.emulatedSystems = [ "aarch64-linux" ];
 
+    lanzaboote = {
+      enable = true;
+      pkiBundle = "/var/lib/sbctl";
+    };
+
     loader = {
       efi.canTouchEfiVariables = true;
 
-      grub = {
-        enable = true;
-        device = "nodev";
-        efiSupport = true;
-
-        splashImage = "${pkgs.wallpapers}/share/wallpapers/gnulove.jpg";
-      };
-
       timeout = 3;
+
+      systemd-boot.enable = lib.mkForce false;
     };
 
     kernelPackages = pkgs.linuxPackages_latest;

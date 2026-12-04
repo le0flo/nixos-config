@@ -60,6 +60,7 @@ in {
       };
       devices.enable = true;
       fun.enable = true;
+      games.enable = true;
       internet.enable = true;
       media.enable = true;
       office.enable = true;

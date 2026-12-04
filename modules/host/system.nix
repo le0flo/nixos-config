@@ -12,6 +12,9 @@ in {
     ];
 
     trusted-users = [ "root" "@wheel" ];
+
+    substituters = [ "https://nyx-cache.chaotic.cx/" ];
+    trusted-public-keys = [ "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk=" ];
   };
 
   system.stateVersion = "26.05";

@@ -1,4 +1,4 @@
-{inputs, modulesPath, pkgs, ...}:
+{inputs, lib, modulesPath, pkgs, ...}:
 
 {
   imports = [
@@ -15,21 +15,25 @@
     intel-gpu-tools.enable = true;
   };
 
+  environment.systemPackages = with pkgs; [
+    efibootmgr
+    sbctl
+  ];
+
   boot = {
     binfmt.emulatedSystems = [ "aarch64-linux" ];
+
+    lanzaboote = {
+      enable = true;
+      pkiBundle = "/var/lib/sbctl";
+    };
 
     loader = {
       efi.canTouchEfiVariables = true;
 
-      grub = {
-        enable = true;
-        device = "nodev";
-        efiSupport = true;
-
-        splashImage = "${pkgs.wallpapers}/share/wallpapers/gnulove.jpg";
-      };
-
       timeout = 3;
+
+      systemd-boot.enable = lib.mkForce false;
     };
 
     kernelPackages = pkgs.linuxPackages_latest;
@@ -47,6 +51,7 @@
       "xhci_pci"
     ];
   };
+
 
   disko.devices.disk."main" = {
     device = "/dev/nvme0n1";
@@ -95,5 +100,15 @@
         };
       };
     };
+  };
+
+  fileSystems."/mnt/giochi" = {
+    device = "/dev/disk/by-label/giochi";
+    fsType = "ext4";
+
+    options = [
+      "nofail"
+      "x-systemd.device-timeout=1s"
+    ];
   };
 }

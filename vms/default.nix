@@ -33,8 +33,8 @@ in listToAttrs (flatten (map (x: (map (y: {
     };
 
     modules = [
-      disko.nixosModules.default
       agenix.nixosModules.default
+      disko.nixosModules.default
       self.nixosModules.vm
       ./${x}
     ]
