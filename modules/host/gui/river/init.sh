@@ -23,7 +23,7 @@ wlr-randr --output eDP-1 --mode 1920x1080@60
 wlr-randr --output HDMI-A-3 --mode 1920x1080@75
 
 if [ "$wm" = "kwm" ]; then
-    exec statusblocks | kwm
+    exec statusblocks -T150 -cmbt | kwm
 else
     exec $wm
 fi
