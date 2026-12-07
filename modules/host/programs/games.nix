@@ -36,7 +36,10 @@ in {
       protontricks.enable = true;
     };
 
-    specialisation."eac".configuration.boot.kernelPackages = mkForce pkgs.linuxPackages_cachyos-eac-bin;
+    specialisation."eac".configuration = {
+      boot.kernelPackages = mkForce pkgs.linuxPackages_cachyos-eac-bin;
+      services.throttled.enable = mkForce false;
+    };
 
     system.activationScripts = mkIf (hasAttr "eac" config.specialisation) {
       "cachyos-eac-activation".text = let
