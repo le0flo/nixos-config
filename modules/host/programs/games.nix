@@ -4,6 +4,7 @@ let
   inherit (builtins)
     elem
     filter
+    hasAttr
     replaceStrings;
 
   inherit (config.hostConfig) gui;
@@ -37,10 +38,51 @@ in {
 
     specialisation."eac".configuration.boot.kernelPackages = mkForce pkgs.linuxPackages_cachyos-eac-bin;
 
-    system.activationScripts."cachyos-eac-bootloader".text = ''
-    install -Dm644 \
-      ${pkgs.systemd-boot-cachyos-signed}/systemd-bootx64.efi.signed \
-      ${lib.escapeShellArg config.boot.loader.efi.efiSysMountPoint}/EFI/cachyos-eac/systemd-bootx64.efi
-    '';
+    system.activationScripts = mkIf (hasAttr "eac" config.specialisation) {
+      "cachyos-eac-activation".text = let
+        esp = config.boot.loader.efi.efiSysMountPoint;
+
+        eac = config.specialisation."eac".configuration;
+        eacSystem = eac.system.build.toplevel;
+        eacOptions = lib.concatStringsSep " " (
+          eac.boot.kernelParams
+          ++ [
+            "init=${eacSystem}/init"
+            "root=fstab"
+          ]
+          ++ lib.optional
+            (eac.boot.resumeDevice != null && eac.boot.resumeDevice != "")
+            "resume=${eac.boot.resumeDevice}"
+        );
+      in ''
+      set -eu
+
+      ESP=${lib.escapeShellArg esp}
+
+      mkdir -p $ESP/EFI/cachyos-eac
+      mkdir -p $ESP/loader/entries
+
+      install -Dm644 \
+        ${pkgs.systemd-boot-cachyos-signed}/systemd-bootx64.efi.signed \
+        ${lib.escapeShellArg config.boot.loader.efi.efiSysMountPoint}/EFI/cachyos-eac/systemd-bootx64.efi
+
+      install -Dm644 ${eacSystem}/kernel $ESP/EFI/cachyos-eac/vmlinuz.new
+      mv -f $ESP/EFI/cachyos-eac/vmlinuz.new $ESP/EFI/cachyos-eac/vmlinuz
+
+      install -Dm644 ${eacSystem}/initrd $ESP/EFI/cachyos-eac/initrd.new
+      mv -f $ESP/EFI/cachyos-eac/initrd.new $ESP/EFI/cachyos-eac/initrd
+
+      cat > $ESP/loader/entries/cachyos-eac.conf.tmp <<'EOF'
+      title NixOS CachyOS EAC
+      version latest
+      linux /EFI/cachyos-eac/vmlinuz
+      initrd /EFI/cachyos-eac/initrd
+      options ${eacOptions}
+      sort-key z-cachyos-eac
+      EOF
+
+      mv -f $ESP/loader/entries/cachyos-eac.conf.tmp $ESP/loader/entries/cachyos-eac.conf
+      '';
+    };
   };
 }
