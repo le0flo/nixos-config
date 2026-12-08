@@ -8,7 +8,7 @@
 
     .startup_cmds = .{
         .{ "swayidle", "-w", "before-sleep", "waylock -fork-on-lock" },
-        .{ "swaybg", "-m", "center", "-i", "./.local/share/wallpapers/mountain.png" },
+        .{ "swaybg", "-m", "center", "-i", "./.local/share/wallpapers/meadows.png" },
         .{"mako"},
     },
 

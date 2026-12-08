@@ -9,12 +9,12 @@ let
   zig = zig_0_17;
 in stdenv.mkDerivation (finalAttrs: {
   pname = "statusblocks";
-  version = "1.1.0";
+  version = "1.1.1";
 
   src = fetchgit {
     url = "https://github.com/le0flo/statusblocks";
     tag = finalAttrs.version;
-    hash = "sha256-U/cnOY2G2LJurupdz2cmu+WqQNkEzdTd8RCX1Rp8PE0=";
+    hash = "sha256-QtJ0e3A1dOhfKR2+3vhFWihb5rUHZR4vOLfun74w8bw=";
   };
 
   nativeBuildInputs = [ zig ];
