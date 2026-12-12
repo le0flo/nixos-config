@@ -39,17 +39,28 @@ in {
       ];
 
       hostConfig.hjem = [{
-        xdg.config.files."librewolf/librewolf/librewolf.overrides.cfg" = configText ''
-        defaultPref("browser.nova.enabled", false);
+        xdg = {
+          config.files."librewolf/librewolf/librewolf.overrides.cfg" = configText ''
+          defaultPref("browser.nova.enabled", false);
 
-        defaultPref("privacy.clearOnShutdown.cookies", false);
-        defaultPref("privacy.clearOnShutdown.offlineApps", false);
-        defaultPref("privacy.clearOnShutdown_v2.cookiesAndStorage", false);
-        defaultPref("privacy.resistFingerprinting", false);
-        defaultPref("privacy.sanitize.sanitizeOnShutdown", false);
+          defaultPref("privacy.clearOnShutdown.cookies", false);
+          defaultPref("privacy.clearOnShutdown.offlineApps", false);
+          defaultPref("privacy.clearOnShutdown_v2.cookiesAndStorage", false);
+          defaultPref("privacy.resistFingerprinting", false);
+          defaultPref("privacy.sanitize.sanitizeOnShutdown", false);
 
-        defaultPref("webgl.disabled", false);
-        '';
+          defaultPref("webgl.disabled", false);
+          '';
+
+          mime-apps.default-applications = {
+            "text/html" = ["librewolf.desktop"];
+            "x-scheme-handler/http" = ["librewolf.desktop"];
+            "x-scheme-handler/https" = ["librewolf.desktop"];
+            "x-scheme-handler/mailto" = ["thunderbird.desktop"];
+            "x-scheme-handler/mid" = ["thunderbird.desktop"];
+            "x-scheme-handler/mumble" = ["mumble.desktop"];
+          };
+        };
       }];
 
       programs = {

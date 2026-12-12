@@ -22,6 +22,11 @@ in {
 
   config = mkIf cfg.enable (mkMerge [
     {
+      environment.systemPackages = with pkgs; [
+        websocat
+        xxd
+      ];
+
       programs.git = {
         enable = true;
 

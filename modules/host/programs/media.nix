@@ -29,6 +29,21 @@ in {
         inkscape
         kid3
       ];
+
+      hostConfig.hjem = [{
+        xdg.mime-apps.default-applications = {
+          "image/png" = ["imv.desktop"];
+          "image/jpeg" = ["imv.desktop"];
+          "image/svg+xml" = ["imv.desktop"];
+          "audio/mpeg" = ["strawberry.desktop"];
+          "audio/flac" = ["strawberry.desktop"];
+          "audio/ogg" = ["strawberry.desktop"];
+          "audio/opus" = ["strawberry.desktop"];
+          "audio/wav" = ["strawberry.desktop"];
+          "video/mpeg" = ["mpv.desktop"];
+          "video/x-matroska" = ["mpv.desktop"];
+        };
+      }];
     })
   ]);
 }

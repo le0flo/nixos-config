@@ -30,10 +30,18 @@ in {
           amsfonts
           amsmath
           amstex
+          pgf
           tikz-ext
           tikz-3dplot
           booktabs
           footnotehyper
+          babel-italian
+          hyphen-italian
+          gensymb
+          psfrag
+          soul
+          caption
+          mdwtools
         ]))
       ];
     }
@@ -44,6 +52,17 @@ in {
         xournalpp
         gnucash
       ];
+
+      hostConfig.hjem = [{
+        xdg.mime-apps.default-applications = {
+          "application/pdf" = ["mupdf.desktop"];
+          "application/vnd.oasis.opendocument.text" = ["libreoffice.desktop"];
+          "application/vnd.oasis.opendocument.spreadsheet" = ["libreoffice.desktop"];
+          "application/vnd.oasis.opendocument.presentation" = ["libreoffice.desktop"];
+          "application/x-xoj" = ["xournalpp.desktop"];
+          "application/x-gnucash" = ["gnucash.desktop"];
+        };
+      }];
     })
   ]);
 }

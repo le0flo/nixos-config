@@ -56,10 +56,18 @@ in {
     (mkIf gui.enable {
       environment.systemPackages = with pkgs; [
         libnotify
+        mousepad
         wl-clipboard
         xclip
         xfce4-terminal
       ];
+
+      hostConfig.hjem = [{
+        xdg.mime-apps.default-applications = {
+          "text/plain" = ["mousepad.desktop"];
+          "inode/directory" = ["thunar.desktop"];
+        };
+      }];
 
       programs.thunar = {
         enable = true;
