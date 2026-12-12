@@ -167,7 +167,7 @@ in {
               '';
             };
             "${domains.private}".locations."/statusblocks" = {
-              proxyPass = "ws://10.69.0.1:6967";
+              proxyPass = "http://10.69.0.1:6967";
               proxyWebsockets = true;
 
               extraConfig = ''

@@ -8,7 +8,7 @@
 
     .startup_cmds = .{
         .{ "swayidle", "-w", "before-sleep", "waylock -fork-on-lock" },
-        .{ "swaybg", "-m", "center", "-i", "./.local/share/wallpapers/meadows.png" },
+        .{ "swaybg", "-m", "fill", "-i", "./.local/share/wallpapers/meadows.png" },
         .{"mako"},
     },
 
@@ -41,7 +41,7 @@
         },
 
         .tags = .{
-            .tags = .{ "www", "ed", "tty", "*", "*", "book", "game", "tune", "talk" },
+            .tags = .{ "www", "ed", "tty", "*", "*", "game", "tune", "talk", "pw" },
 
             .click = .{ .left = .{ .set_output_tag = .{ .tag = .{ .tag = 0 } } } },
         },
@@ -490,13 +490,25 @@
         .{ .app_id = .{ .str = "zenity" }, .floating = true },
         .{ .app_id = .{ .str = "DesktopEditors" }, .floating = true },
         .{ .app_id = .{ .str = "xdg-desktop-portal-gtk" }, .floating = true },
+        .{ .app_id = .{ .str = "thunar" }, .title = .{ .str = "^Rename", .regex = true }, .floating = true },
 
         .{ .app_id = .{ .str = "librewolf" }, .tag = 0b1 },
+        .{ .app_id = .{ .str = "thunderbird" }, .tag = 0b1 },
+
         .{ .app_id = .{ .str = "^(Emacs|emacs)$", .regex = true }, .tag = 0b10 },
         .{ .app_id = .{ .str = "acme" }, .tag = 0b10 },
-        .{ .app_id = .{ .str = "blueman-manager" }, .tag = 0b10000000 },
-        .{ .app_id = .{ .str = "org.pulseaudio.pavucontrol" }, .tag = 0b10000000 },
-        .{ .app_id = .{ .str = "org.strawberrymusicplayer.strawberry" }, .tag = 0b10000000 },
+
+        .{ .app_id = .{ .str = "org.prismlauncher.PrismLauncher" }, .tag = 0b100000 },
+        .{ .app_id = .{ .str = "com.heroicgameslauncher.hgl" }, .tag = 0b100000 },
+        .{ .app_id = .{ .str = "steam" }, .tag = 0b100000 },
+
+        .{ .app_id = .{ .str = "blueman-manager" }, .tag = 0b1000000 },
+        .{ .app_id = .{ .str = "org.pulseaudio.pavucontrol" }, .tag = 0b1000000 },
+        .{ .app_id = .{ .str = "org.strawberrymusicplayer.strawberry" }, .tag = 0b1000000 },
+
+        .{ .app_id = .{ .str = "info.mumble.Mumble" }, .tag = 0b10000000 },
+
+        .{ .app_id = .{ .str = "org.keepassxc.KeePassXC" }, .tag = 0b100000000 },
     },
 
     .output_rules = .{},
