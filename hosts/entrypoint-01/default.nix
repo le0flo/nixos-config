@@ -154,7 +154,7 @@ in {
             { subdomain = "hydra"; type = "proxy"; address = "http://127.0.0.1:9000"; vpnInterfaces = [ "internal" ]; }
           ];
           extra = {
-            "leoflo.net".locations = {
+            "${domains.public}".locations = {
               "/.well-known/matrix/client".extraConfig = ''
               default_type application/json;
               add_header Access-Control-Allow-Origin "*" always;
@@ -166,6 +166,14 @@ in {
               return 200 '{"m.server":"matrix.${domains.public}:443"}';
               '';
             };
+            "${domains.private}".locations."/statusblocks" = {
+              proxyPass = "ws://10.69.0.1:6967";
+              proxyWebsockets = true;
+
+              extraConfig = ''
+              proxy_request_buffering off;
+              '';
+            };
           };
         };
 
@@ -175,6 +183,11 @@ in {
         };
       };
       openssh.enable = true;
+      statusblocks = {
+        enable = true;
+        role = "report";
+        address = "10.69.0.1";
+      };
     };
 
     users."leo" = {

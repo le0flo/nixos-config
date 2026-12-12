@@ -59,6 +59,11 @@ in {
         ];
       };
       openssh.enable = true;
+      statusblocks = {
+        enable = true;
+        role = "monitor";
+        address = "10.69.0.1";
+      };
       virtualisation.enable = true;
     };
 

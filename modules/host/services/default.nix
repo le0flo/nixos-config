@@ -11,6 +11,7 @@
     ./openssh.nix
     ./power.nix
     ./smartcards.nix
+    ./statusblocks.nix
     ./virtualisation.nix
     ./xmpp.nix
   ];
