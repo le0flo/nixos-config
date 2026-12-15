@@ -55,6 +55,8 @@ in {
 
       systemd.services = {
         "statusblocks".serviceConfig = {
+          after = ["statusblocks.service"];
+
           Type = "simple";
           ExecStart = concatStringsSep " " [
             "${pkgs.statusblocks}/bin/statusblocks"
@@ -64,6 +66,12 @@ in {
           ];
         };
         "statusblocks-server".serviceConfig = {
+          enable = true;
+          description = "Statusblocks server daemon";
+
+          after = ["network.target"];
+          wantedBy = ["multi-user.target"];
+
           Type = "simple";
           ExecStart = concatStringsSep " " [
             "${pkgs.statusblocks}/bin/statusblocks-server"
