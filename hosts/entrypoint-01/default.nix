@@ -186,6 +186,7 @@ in {
       statusblocks = {
         enable = true;
         role = "report";
+        vpnInterface = "internal";
         address = "10.69.0.1";
       };
     };

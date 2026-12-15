@@ -177,11 +177,6 @@
                 .event = .{ .click = .{ .pressed = .close } },
             },
             .{
-                .keysym = "b",
-                .modifiers = .{ .mod4 = true },
-                .event = .{ .click = .{ .pressed = .toggle_bar } },
-            },
-            .{
                 .keysym = "r",
                 .modifiers = .{ .mod4 = true },
                 .event = .{ .click = .{ .pressed = .reload_config } },
@@ -197,6 +192,11 @@
                 .keysym = "p",
                 .modifiers = .{ .mod4 = true },
                 .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "wmenu-run" } } } },
+            },
+            .{
+                .keysym = "b",
+                .modifiers = .{ .mod4 = true },
+                .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "bg-picker" } } } },
             },
             .{
                 .keysym = "Print",

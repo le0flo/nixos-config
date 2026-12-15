@@ -18,6 +18,7 @@ in {
   config = mkIf cfg.enable (mkMerge [
     {
       environment.systemPackages = with pkgs; [
+        btop
         cava
         cmatrix
         cowsay
@@ -85,7 +86,9 @@ in {
     (mkIf gui.enable {
       environment.systemPackages = with pkgs; [
         catclock
+        macopix
         xeyes
+        xosview
       ];
     })
   ]);

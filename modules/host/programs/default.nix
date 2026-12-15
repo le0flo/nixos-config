@@ -32,7 +32,6 @@ in {
         psmisc
         tmux
         tree
-        vis
       ];
 
       hostConfig.hjem = [{
