@@ -1,0 +1,108 @@
+<!DOCTYPE html public>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="icon" type="image/gif" href="favicon.gif">
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <title>Rete privata - Statistiche</title>
+  </head>
+  <body lang="it">
+    <div id="root"></div>
+
+    <script type="text/javascript">
+      function createChart(machine, typ, label, min, max) {
+          const container = document.createElement("div");
+          container.style = "width: 400px; height: 200px; margin: 0 20px";
+          const canvas = document.createElement("canvas");
+          canvas.id = machine + "-canvas-" + typ;
+
+          new Chart(canvas, {
+              type: "line",
+              data: {
+                  datasets: [{
+                      label: label,
+                      data: []
+                  }]
+              },
+              options: {
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  scales: {
+                      y: {
+                          min: min,
+                          max: max
+                      }
+                  }
+              }
+          });
+
+          container.appendChild(canvas);
+          return container;
+      }
+
+      function updateChart(machine, typ, count, values) {
+          const chart = Chart.getChart(machine + "-canvas-" + typ);
+          chart.data.labels = Array.from({ length: count }, (_, i) => i);
+          chart.data.datasets[0].data = values;
+          chart.update();
+      }
+
+      function init(data) {
+          for (const machine of Object.keys(data).sort()) {
+              const stats = data[machine];
+
+              const el = document.createElement("div");
+              el.id = machine;
+
+              const h2 = document.createElement("h1");
+              h2.innerText = machine;
+              el.appendChild(h2);
+
+              const container = document.createElement("div");
+              container.style = "display: flex; flex-direction: row;";
+              if (stats.values[0].cpu_en) {
+                  const cpuChart = createChart(machine, "cpu", "CPU usage (%)", 0, 100);
+                  container.appendChild(cpuChart);
+              }
+              if (stats.values[0].mem_en) {
+                  const memChart = createChart(machine, "mem", "Memory usage (MB)", 0, stats.values[0].mem_t);
+                  container.appendChild(memChart);
+              }
+              if (stats.values[0].bat_en) {
+                  const batChart = createChart(machine, "bat", "Battery capacity (%)", 0, 100);
+                  container.appendChild(batChart);
+              }
+              el.appendChild(container);
+
+              const hr = document.createElement("hr");
+              el.appendChild(hr);
+
+              root.appendChild(el);                  
+          }
+      }
+
+      function refresh(data) {
+          for (const machine of Object.keys(data)) {
+              const stats = data[machine];
+
+              if (stats.count > 0) {
+                  if (stats.values[0].cpu_en) updateChart(machine, "cpu", stats.count, stats.values.map(i => i.cpu));
+                  if (stats.values[0].mem_en) updateChart(machine, "mem", stats.count, stats.values.map(i => i.mem_u));
+                  if (stats.values[0].bat_en) updateChart(machine, "bat", stats.count, stats.values.map(i => i.bat));
+              }
+          }
+      }
+
+      const socket = new WebSocket("ws://*privateDomain*/statusblocks");
+      socket.addEventListener("message", (event) => {
+          const data = JSON.parse(event.data);
+
+          if (root.innerHTML == "") init(data);
+
+          refresh(data);
+      });
+    </script>
+  </body>
+</html>
