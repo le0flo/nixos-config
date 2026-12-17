@@ -9,7 +9,7 @@
         <false/>
 
         <key>BoldTerminalFont</key>
-        <string>DejaVuSansMono-Bold</string>
+        <string>IosevkaNF-Bold</string>
 
         <key>BoldTerminalFontSize</key>
         <real>16</real>
@@ -51,7 +51,7 @@
         <false/>
 
         <key>TerminalFont</key>
-        <string>DejaVuSansMono</string>
+        <string>IosevkaNF</string>
 
         <key>TerminalFontSize</key>
         <real>16</real>

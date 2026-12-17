@@ -1,6 +1,8 @@
-<!DOCTYPE html public>
-<html>
+<!DOCTYPE html>
+<html lang="it">
   <head>
+    <meta charset="utf-8">
+
     <link rel="stylesheet" type="text/css" href="style.css">
     <link rel="icon" type="image/gif" href="favicon.gif">
 
@@ -8,7 +10,7 @@
 
     <title>Rete privata - Statistiche</title>
   </head>
-  <body lang="it">
+  <body>
     <div id="root"></div>
 
     <script type="text/javascript">
@@ -56,9 +58,9 @@
               const el = document.createElement("div");
               el.id = machine;
 
-              const h2 = document.createElement("h1");
-              h2.innerText = machine;
-              el.appendChild(h2);
+              const h3 = document.createElement("h3");
+              h3.innerText = machine;
+              el.appendChild(h3);
 
               const container = document.createElement("div");
               container.style = "display: flex; flex-direction: row;";
