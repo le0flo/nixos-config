@@ -78,17 +78,13 @@ in {
     };
 
     users = {
-      "leo" = {
-        groups = [
-          "audio"
-          "dialout"
-          "libvirtd"
-          "video"
-          "wheel"
-        ];
-
-        packages = [ pkgs.vesktop ];
-      };
+      "leo".groups = [
+        "audio"
+        "dialout"
+        "libvirtd"
+        "video"
+        "wheel"
+      ];
       "lavoro" = {
         groups = [
           "audio"

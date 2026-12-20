@@ -25,8 +25,8 @@
 
     secrets = {
       "qbittorrent-password" = {
-        file = "${secretsEnc}/qbittorrent/password.age";
-        path = "/app/qbittorrent/password";
+        file = "${secretsEnc}/qbittorrent/environment.age";
+        path = "/app/qbittorrent/environment";
         mode = "400";
         owner = "qbittorrent";
         group = "qbittorrent";

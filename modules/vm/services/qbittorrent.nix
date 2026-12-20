@@ -20,59 +20,36 @@ in {
   };
 
   config = mkIf cfg.enable {
-    services.qbittorrent = {
-      enable = true;
-      webuiPort = cfg.port;
+    services = {
+      qbittorrent = {
+        enable = true;
+        webuiPort = cfg.port;
 
-      serverConfig = {
-        LegalNotice.Accepted = true;
-        Preferences = {
-          Downloads = {
-            SavePath = "${cfg.storageDir}/complete";
-            TempPath = "${cfg.storageDir}/incomplete";
-          };
-          WebUI = {
-            CSRFProtection = false;
-            HostHeaderValidation = false;
-            ReverseProxySupportEnabled = true;
+        serverConfig = {
+          LegalNotice.Accepted = true;
+          Preferences = {
+            Downloads = {
+              SavePath = "${cfg.storageDir}/complete";
+              TempPath = "${cfg.storageDir}/incomplete";
+            };
+            WebUI = {
+              CSRFProtection = false;
+              HostHeaderValidation = false;
+              ReverseProxySupportEnabled = true;
+            };
           };
         };
       };
-    };
 
-    systemd.services."qbittorrent" =  let
-      script = ''
-      set -euo pipefail
+      qbit-manage = {
+        enable = true;
+        environmentFile = "${cfg.envDir}/environment";
 
-      # Config folder
-      config="${profileDir}/qBittorrent/config/qBittorrent.conf"
-
-      mkdir -p "$(dirname "$config")"
-      if [ -f "$config" ]; then
-        sed -i '/^WebUI\\Password_PBKDF2=/d' "$config"
-      fi
-
-      # Password
-      password="$(cat ${cfg.envDir}/password)"
-      salt="$(${pkgs.openssl}/bin/openssl rand -base64 16)"
-      hash="$(${pkgs.python3}/bin/python3 - "$password" "$salt" <<PY
-      import sys
-      import base64
-      import hashlib
-
-      password = sys.argv[1].encode()
-      salt = base64.b64decode( sys.argv[2])
-      derived = hashlib.pbkdf2_hmac( "sha512", password, salt, 100000 )
-
-      print( base64.b64encode(salt).decode() + ":" + base64.b64encode(derived).decode() )
-      PY)"
-
-      cat >> "$config" <<EOF
-      WebUI\Password_PBKDF2="@ByteArray($hash)"
-      EOF
-      '';
-    in {
-      serviceConfig.ExecStartPre = mkAfter [ "${pkgs.writeShellScript "qbittorrent-password" script}" ];
+        settings.qbt = {
+          host = "0.0.0.0:${toString cfg.port}";
+          pass = "!ENV QBITTORRENT_PASSWORD";
+        };
+      };
     };
   };
 }
