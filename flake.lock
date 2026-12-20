@@ -209,11 +209,11 @@
     "nixos-secrets-vm": {
       "flake": false,
       "locked": {
-        "lastModified": 1797785900,
-        "narHash": "sha256-Cm0or9v5U1Wfy1VpJ97VyQcRrEEu6fzMz4Z7vzelPkI=",
+        "lastModified": 1797801556,
+        "narHash": "sha256-TBPv4NWlcKBmMs4PHmCFdQoA9dBtw75vIMjx5OZG5aA=",
         "ref": "refs/heads/master",
-        "rev": "76af9021cf778550e4d7935b3a13264cea58dc79",
-        "revCount": 3,
+        "rev": "63a681912c0bf42ef774982a187832f6819bf983",
+        "revCount": 4,
         "type": "git",
         "url": "https://github.com/le0flo/nixos-secrets-vm"
       },
