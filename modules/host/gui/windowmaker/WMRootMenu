@@ -1,6 +1,7 @@
 (
   "Window Maker",
   ("Terminal", EXEC, "Terminal"),
+  ("File Manager", EXEC, "thunar"),
   ("Launcher", SHEXEC, "%A(Run, Type command:)"),
   (
     "Appearance",

@@ -189,6 +189,11 @@
                 .event = .{ .click = .{ .pressed = .{ .spawn = .{ .argv = .{"foot"} } } } },
             },
             .{
+                .keysym = "e",
+                .modifiers = .{ .mod4 = true },
+                .event = .{ .click = .{ .pressed = .{ .spawn = .{ .argv = .{"thunar"} } } } },
+            },
+            .{
                 .keysym = "p",
                 .modifiers = .{ .mod4 = true },
                 .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "wmenu-run" } } } },
