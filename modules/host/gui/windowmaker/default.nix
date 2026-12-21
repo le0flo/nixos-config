@@ -38,6 +38,7 @@ in {
 
         gap.terminal
         gap.gnumail
+        gap.innerspace
       ];
     };
 
