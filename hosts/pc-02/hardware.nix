@@ -8,13 +8,17 @@
     xserver.videoDrivers = lib.mkForce [ "nvidia" ];
   };
 
-  nixpkgs.hostPlatform = "x86_64-linux";
+  nixpkgs = {
+    config.nvidia.acceptLicense = true;
+    hostPlatform = "x86_64-linux";
+  };
 
   hardware = {
     cpu.intel.updateMicrocode = true;
     intel-gpu-tools.enable = true;
     nvidia = {
       open = false;
+      gsp.enable = false;
       branch = "legacy_580";
     };
   };
