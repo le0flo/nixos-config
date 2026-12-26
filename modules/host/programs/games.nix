@@ -23,9 +23,9 @@ in {
     chaotic.cachyos-eac.enable = true;
 
     environment.systemPackages = with pkgs; [
+      discord
       heroic
       prismlauncher
-      vesktop
     ];
 
     hardware.steam-hardware.enable = true;
