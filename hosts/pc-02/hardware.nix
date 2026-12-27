@@ -44,7 +44,7 @@
       systemd-boot.enable = lib.mkForce false;
     };
 
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = pkgs.linuxPackages_7_3;
     kernelParams = [
       "boot.shell_on_fail"
       "i8042.nomux=1"

@@ -37,8 +37,6 @@ in {
         dockapps.wmsystemtray
 
         gap.terminal
-        gap.gnumail
-        gap.innerspace
       ];
     };
 
