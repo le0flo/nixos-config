@@ -30,7 +30,7 @@ in {
       ];
     }
     (mkIf gui.enable {
-      environment.systemPackages = with pkgs; [ scrcpy ];
+      environment.systemPackages = [ pkgs.scrcpy ];
     })
   ]);
 }

@@ -23,6 +23,9 @@ in {
   config = mkIf cfg.enable (mkMerge [
     {
       environment.systemPackages = with pkgs; [
+        openssl
+        tcpdump
+        nftables
         websocat
         xxd
       ];
@@ -42,7 +45,7 @@ in {
       programs.chromium = {
         enable = true;
         defaultSearchProviderEnabled = true;
-        defaultSearchProviderSearchURL = "https://duckduckgo.com/?q={searchTerms}";
+        defaultSearchProviderSearchURL = "https://noai.duckduckgo.com/?q={searchTerms}";
         extraOpts = {
           "ClearBrowsingDataOnExitList" = [
             "autofill"

@@ -42,6 +42,7 @@ in {
           soul
           caption
           mdwtools
+          subfigure
         ]))
       ];
     }

@@ -30,7 +30,7 @@ in {
       hostConfig.hjem = [{
         xdg.config.files."fastfetch/config.jsonc" = configFmt pkgs.formats.json "config.jsonc" {
           logo = {
-            source = "linux";
+            source = "nixos";
             padding.right = 1;
           };
 

@@ -19,15 +19,11 @@ in {
     {
       environment.systemPackages = with pkgs; [
         curl
-        wget
         dig
-        tcpdump
-        nftables
-        dhcpcd
         openssh
         rsync
         wireguard-tools
-        openssl
+        irssi
       ];
     }
     (mkIf gui.enable {
