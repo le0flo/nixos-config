@@ -9,9 +9,9 @@ let
     mkIf
     mkMerge;
 
-  cfg = config.hostConfig.programs.devices;
+  cfg = config.hostConfig.programs.ext;
 in {
-  options.hostConfig.programs.devices.enable = mkBoolOption "External devices" false;
+  options.hostConfig.programs.ext.enable = mkBoolOption "External devices and systems" false;
 
   config = mkIf cfg.enable (mkMerge [
     {

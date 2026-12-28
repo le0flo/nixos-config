@@ -18,7 +18,6 @@ in {
       systemPackages = with pkgs; [
         kubectl
         kubernetes-helm
-        scripts
       ];
     };
 

@@ -26,6 +26,7 @@ in {
     emacs = mkBoolOption "GNU Emacs" false;
     octave = mkBoolOption "GNU Octave" false;
     vis = mkBoolOption "vis text editor" false;
+    zed = mkBoolOption "Zed Editor" false;
   };
 
   config = mkIf dev.enable (mkMerge [
@@ -95,6 +96,46 @@ in {
     })
     (mkIf cfg.vis {
       environment.systemPackages = [ pkgs.vis ];
+    })
+    (mkIf cfg.zed {
+      environment.systemPackages = [ pkgs.zed-editor ];
+
+      hostConfig.hjem = [{
+        xdg.config.files."zed/settings.json" = configFmt pkgs.formats.json "settings.json" {
+          auto_update = false;
+          disable_ai = true;
+
+          telemetry = {
+            diagnostics = false;
+            metrics = false;
+            anthropic_retention = false;
+          };
+
+          ui_font_size = 16;
+          buffer_font_size = 16;
+
+          theme = {
+            mode = "dark";
+            light = "Gruvbox Light";
+            dark = "Gruvbox Dark";
+          };
+
+          agent = {
+            button = false;
+            favorite_models = [];
+            model_parameters = [];
+          };
+          collaboration_panel = {
+            button = false;
+          };
+          outline_panel = {
+            button = false;
+          };
+          project_panel = {
+            dock = "left";
+          };
+        };
+      }];
     })
   ]);
 }

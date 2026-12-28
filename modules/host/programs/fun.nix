@@ -19,7 +19,6 @@ in {
     {
       environment.systemPackages = with pkgs; [
         btop
-        cava
         cmatrix
         cowsay
         fastfetch

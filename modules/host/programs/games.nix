@@ -1,11 +1,7 @@
 {config, customLib, lib, pkgs, ...}:
 
 let
-  inherit (builtins)
-    elem
-    filter
-    hasAttr
-    replaceStrings;
+  inherit (builtins) hasAttr;
 
   inherit (config.hostConfig) gui;
 

@@ -1,7 +1,7 @@
 {modulesPath, pkgs, ...}:
 
 {
-  imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
+  imports = [(modulesPath + "/installer/scan/not-detected.nix")];
 
   nixpkgs.hostPlatform = "x86_64-linux";
 
@@ -22,17 +22,14 @@
       timeout = 3;
     };
 
+    kernelModules = [ "kvm-intel" ];
     kernelPackages = pkgs.linuxPackages_latest;
     kernelParams = [ "boot.shell_on_fail" ];
 
     initrd.availableKernelModules = [
       "ahci"
-      "kvm-intel"
       "nvme"
       "sd_mod"
-      "usb_storage"
-      "usbhid"
-      "xhci_pci"
     ];
   };
 

@@ -1,10 +1,7 @@
 {lib, modulesPath, pkgs, ...}:
 
 {
-  imports = [
-    (modulesPath + "/installer/scan/not-detected.nix")
-    (modulesPath + "/profiles/qemu-guest.nix")
-  ];
+  imports = [(modulesPath + "/profiles/qemu-guest.nix")];
 
   nixpkgs.hostPlatform = "x86_64-linux";
 
@@ -19,15 +16,6 @@
     };
 
     kernelPackages = pkgs.linuxPackages_latest;
-
-    initrd.availableKernelModules = [
-      "ata_piix"
-      "sd_mod"
-      "sr_mod"
-      "uhci_hcd"
-      "virtio_pci"
-      "virtio_scsi"
-    ];
   };
 
   disko.devices.disk."main" = {

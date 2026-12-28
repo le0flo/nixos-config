@@ -36,6 +36,7 @@
       systemd-boot.enable = lib.mkForce false;
     };
 
+    kernelModules = [ "kvm-intel" ];
     kernelPackages = pkgs.linuxPackages_latest;
     kernelParams = [
       "boot.shell_on_fail"
@@ -43,11 +44,10 @@
     ];
 
     initrd.availableKernelModules = [
-      "kvm-intel"
+      "ahci"
       "nvme"
       "sd_mod"
       "sdhci_pci"
-      "usb_storage"
       "xhci_pci"
     ];
   };

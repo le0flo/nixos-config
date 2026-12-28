@@ -56,9 +56,10 @@ in {
         editors = {
           acme = true;
           emacs = true;
+          zed = true;
         };
       };
-      devices.enable = true;
+      ext.enable = true;
       fun.enable = true;
       games.enable = true;
       internet.enable = true;

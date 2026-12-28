@@ -1,11 +1,11 @@
-{config, customLib, inputs, lib, pkgs, ...}:
+{config, customLib, lib, pkgs, ...}:
 
 let
   inherit (customLib.hjem)
     configFmt
     configSource
     configSourceExe;
-  
+
   inherit (customLib.opts) mkBoolOption;
 
   inherit (lib) mkIf;

@@ -1,7 +1,7 @@
 {lib, modulesPath, pkgs, ...}:
 
 {
-  imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
+  imports = [(modulesPath + "/installer/scan/not-detected.nix")];
 
   services = {
     fwupd.enable = true;
@@ -44,18 +44,15 @@
       systemd-boot.enable = lib.mkForce false;
     };
 
+    kernelModules = [ "kvm-intel" ];
     kernelPackages = pkgs.linuxPackages_7_3;
-    kernelParams = [
-      "boot.shell_on_fail"
-      "i8042.nomux=1"
-    ];
+    kernelParams = [ "boot.shell_on_fail" ];
 
     initrd.availableKernelModules = [
-      "kvm-intel"
+      "ahci"
       "nvme"
       "sd_mod"
       "sdhci_pci"
-      "usb_storage"
       "xhci_pci"
     ];
   };
@@ -63,7 +60,7 @@
   disko.devices.disk."main" = {
     device = "/dev/nvme0n1";
     type = "disk";
-    
+
     content = {
       type = "gpt";
 
@@ -89,7 +86,7 @@
             resumeDevice = true;
           };
         };
-                
+
         root = {
           size = "100%";
 

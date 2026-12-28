@@ -1,14 +1,12 @@
-{config, customLib, lib, pkgs, ...}:
+{config, customLib, lib, ...}:
 
 let
-  inherit (config.services.qbittorrent) profileDir;
-
   inherit (customLib.opts)
     mkBoolOption
     mkPortOption
     mkStrOption;
 
-  inherit (lib) mkIf mkAfter;
+  inherit (lib) mkIf;
 
   cfg = config.vmConfig.services.qbittorrent;
 in {

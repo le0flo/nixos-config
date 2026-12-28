@@ -13,7 +13,7 @@ in {
     ./dev
 
     ./archive.nix
-    ./devices.nix
+    ./ext.nix
     ./fun.nix
     ./games.nix
     ./internet.nix
