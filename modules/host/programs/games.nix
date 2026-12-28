@@ -26,11 +26,18 @@ in {
 
     hardware.steam-hardware.enable = true;
 
-    programs.steam = {
-      enable = true;
+    programs = {
+      gpu-screen-recorder = {
+        enable = true;
+        gtk.enable = true;
+      };
 
-      localNetworkGameTransfers.openFirewall = true;
-      protontricks.enable = true;
+      steam = {
+        enable = true;
+
+        localNetworkGameTransfers.openFirewall = true;
+        protontricks.enable = true;
+      };
     };
 
     specialisation."eac".configuration = {
