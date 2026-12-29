@@ -40,7 +40,14 @@ in {
         path = [ pkgs.virtiofsd ];
 
         wantedBy = if cfg.virtiofsd then [ "multi-user.target" ] else [];
-        after = [ "network.target" ];
+        after = [
+          "network.target"
+          "local-fs.target"
+        ];
+        requires = [
+          "network.target"
+          "local-fs.target"
+        ];
 
         serviceConfig = {
           Type = "simple";

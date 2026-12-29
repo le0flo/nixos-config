@@ -55,7 +55,7 @@ in {
 
         editors = {
           acme = true;
-          emacs = true;
+          vis = true;
           zed = true;
         };
       };

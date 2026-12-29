@@ -2,7 +2,7 @@
 
 let
   inherit (builtins) concatStringsSep;
-  
+
   inherit (customLib.opts)
     mkBoolOption
     mkEnumOption
@@ -31,32 +31,12 @@ in {
       systemd.services."statusblocks" = {
         enable = true;
         description = "Statusblocks daemon";
-        
-        after = ["network.target"];
+
         wantedBy = ["multi-user.target"];
-      };
-    }
-    (mkIf (cfg.role == "monitor") {
-      systemd.services."statusblocks".serviceConfig = {
-        Type = "simple";
-        ExecStart = concatStringsSep " " [
-          "${pkgs.statusblocks}/bin/statusblocks"
-          "-o${cfg.args}"
-          "-H${cfg.address}"
-          "-P${toString cfg.port}"
-        ];
-      };
-    })
-    (mkIf (cfg.role == "report") {
-      networking.firewall.interfaces."${cfg.vpnInterface}".allowedTCPPorts = [
-        cfg.port
-        cfg.portWS
-      ];
+        after = ["network.target"];
+        requires = ["network.target"];
 
-      systemd.services = {
-        "statusblocks".serviceConfig = {
-          after = ["statusblocks.service"];
-
+        serviceConfig = {
           Type = "simple";
           ExecStart = concatStringsSep " " [
             "${pkgs.statusblocks}/bin/statusblocks"
@@ -65,20 +45,42 @@ in {
             "-P${toString cfg.port}"
           ];
         };
-        "statusblocks-server".serviceConfig = {
+      };
+    }
+    (mkIf (cfg.role == "report") {
+      networking.firewall.interfaces."${cfg.vpnInterface}".allowedTCPPorts = [
+        cfg.port
+        cfg.portWS
+      ];
+
+      systemd.services = {
+        "statusblocks" = {
+          after = [
+            "network.target"
+            "statusblocks-server.service"
+          ];
+          requires = [
+            "network.target"
+            "statusblocks-server.service"
+          ];
+        };
+        "statusblocks-server" = {
           enable = true;
           description = "Statusblocks server daemon";
 
-          after = ["network.target"];
           wantedBy = ["multi-user.target"];
+          after = ["network.target"];
+          requires = ["network.target"];
 
-          Type = "simple";
-          ExecStart = concatStringsSep " " [
-            "${pkgs.statusblocks}/bin/statusblocks-server"
-            "-H${cfg.address}"
-            "-P${toString cfg.port}"
-            "-p${toString cfg.portWS}"
-          ];
+          serviceConfig = {
+            Type = "simple";
+            ExecStart = concatStringsSep " " [
+              "${pkgs.statusblocks}/bin/statusblocks-server"
+              "-H${cfg.address}"
+              "-P${toString cfg.port}"
+              "-p${toString cfg.portWS}"
+            ];
+          };
         };
       };
     })
