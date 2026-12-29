@@ -12,7 +12,7 @@
         <string>IosevkaNF-Bold</string>
 
         <key>BoldTerminalFontSize</key>
-        <real>16</real>
+        <real>18</real>
 
         <key>CommandAsMeta</key>
         <false/>
@@ -54,7 +54,7 @@
         <string>IosevkaNF</string>
 
         <key>TerminalFontSize</key>
-        <real>16</real>
+        <real>18</real>
 
         <key>UseMultiCellGlyphs</key>
         <true/>
