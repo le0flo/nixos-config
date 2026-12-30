@@ -1,25 +1,18 @@
 {config, customLib, lib, pkgs, ...}:
 
 let
-  inherit (builtins) concatStringsSep;
-
   inherit (config.hostConfig.programs) dev;
 
-  inherit (customLib.hjem)
-    configFmt
-    configText
-    getConfigFiles;
+  inherit (customLib.hjem) configFmt;
 
   inherit (customLib.opts) mkBoolOption;
 
   inherit (lib)
-    genAttrs
     mkIf
     mkMerge;
 
   cfg = config.hostConfig.programs.dev.editors;
 
-  emacsFiles = getConfigFiles ./emacs ".el";
 in {
   options.hostConfig.programs.dev.editors = {
     acme = mkBoolOption "ACME text editor (plan9port)" false;
@@ -32,62 +25,6 @@ in {
   config = mkIf dev.enable (mkMerge [
     (mkIf cfg.acme {
       environment.systemPackages = [ pkgs.plan9port ];
-    })
-    (mkIf cfg.emacs {
-      environment.systemPackages = with pkgs; [
-        ((emacsPackagesFor emacs-pgtk).withPackages (epkgs: with epkgs; [
-          auctex
-          colorful-mode
-          company
-          csv-mode
-          dart-mode
-          dockerfile-mode
-          git-modes
-          haskell-mode
-          json-mode
-          kirigami
-          lua-mode
-          magit
-          markdown-mode
-          nginx-mode
-          nix-mode
-          org
-          qml-mode
-          rfc-mode
-          rust-mode
-          sass-mode
-          typescript-mode
-          vterm
-          web-mode
-          yaml-mode
-          zig-mode
-        ]))
-      ];
-
-      hostConfig.hjem = [{
-        xdg.config.files = mkMerge [
-          {
-            "emacs/custom.el" = configText "";
-
-            "emacs/init.el" = configText ''
-            ;;; -*- lexical-binding: t; -*-
-
-            ;; Includes
-            ${concatStringsSep "\n" (map (x: "(load-file \"~/.config/emacs/${x}\")") emacsFiles)}
-
-            ;; Custom file
-            (setq custom-file "~/.config/emacs/custom.el")
-            (load-file custom-file)
-            '';
-          }
-          (genAttrs emacsFiles (file: {
-            type = "copy";
-            permissions = "644";
-            source = ./emacs/${file};
-            target = "emacs/${file}";
-          }))
-        ];
-      }];
     })
     (mkIf cfg.octave {
       environment.systemPackages = [

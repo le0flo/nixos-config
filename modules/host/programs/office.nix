@@ -48,7 +48,7 @@ in {
     }
     (mkIf gui.enable {
       environment.systemPackages = with pkgs; [
-        mupdf
+        zathura
         libreoffice
         xournalpp
         gnucash
@@ -56,7 +56,7 @@ in {
 
       hostConfig.hjem = [{
         xdg.mime-apps.default-applications = {
-          "application/pdf" = ["mupdf.desktop"];
+          "application/pdf" = ["org.pwmt.zathura.desktop"];
           "application/vnd.oasis.opendocument.text" = ["libreoffice.desktop"];
           "application/vnd.oasis.opendocument.spreadsheet" = ["libreoffice.desktop"];
           "application/vnd.oasis.opendocument.presentation" = ["libreoffice.desktop"];

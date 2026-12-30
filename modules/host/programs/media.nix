@@ -24,7 +24,7 @@ in {
       environment.systemPackages = with pkgs; [
         imv
         strawberry
-        mpv-unwrapped
+        vlc
         krita
         inkscape
         kid3
@@ -40,8 +40,8 @@ in {
           "audio/ogg" = ["strawberry.desktop"];
           "audio/opus" = ["strawberry.desktop"];
           "audio/wav" = ["strawberry.desktop"];
-          "video/mpeg" = ["mpv.desktop"];
-          "video/x-matroska" = ["mpv.desktop"];
+          "video/mpeg" = ["vlc.desktop"];
+          "video/x-matroska" = ["vlc.desktop"];
         };
       }];
     })

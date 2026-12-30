@@ -13,7 +13,7 @@ in {
 
   config = mkIf (cfg.enable && dev.enable) {
     environment = {
-      shellAliases."k" = "${pkgs.scripts}/bin/kubectl-wrapper";
+      shellAliases."k" = "${pkgs.scripts.kubectl-wrapper}/bin/kubectl-wrapper";
 
       systemPackages = with pkgs; [
         kubectl

@@ -20,12 +20,15 @@ in {
       systemPackages = with pkgs; [
         brightnessctl
         foot
+        grim
         mako
         playerctl
         river
         river-wm.kwim
         river-wm.kwm
-        (scripts.override { withGui = true; })
+        scripts.bg-picker
+        scripts.screenshot-wl
+        slurp
         statusblocks
         swaybg
         swayidle
@@ -89,7 +92,6 @@ in {
         default = [ "gtk" ];
         "org.freedesktop.impl.portal.ScreenCast" = "wlr";
         "org.freedesktop.impl.portal.Screenshot" = "wlr";
-        "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
       };
 
       extraPortals = with pkgs; [

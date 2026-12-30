@@ -5,7 +5,9 @@ let
     mkBoolOption
     mkPkgsOption;
 
-  inherit (lib) mkIf;
+  inherit (lib)
+    mkForce
+    mkIf;
 
   cfg = config.hostConfig.gui;
 in {
@@ -35,13 +37,15 @@ in {
     services = {
       dbus.enable = true;
       flatpak.enable = true;
-      gnome.gnome-keyring.enable = true;
+      gnome.gnome-keyring.enable = mkForce false;
       gvfs.enable = true;
 
       libinput = {
         enable = true;
         mouse.accelProfile = "flat";
       };
+
+      oo7.enable = true;
 
       xserver = {
         enable = true;

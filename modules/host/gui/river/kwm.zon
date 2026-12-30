@@ -500,8 +500,8 @@
         .{ .app_id = .{ .str = "librewolf" }, .tag = 0b1 },
         .{ .app_id = .{ .str = "thunderbird" }, .tag = 0b1 },
 
-        .{ .app_id = .{ .str = "^(Emacs|emacs)$", .regex = true }, .tag = 0b10 },
         .{ .app_id = .{ .str = "acme" }, .tag = 0b10 },
+        .{ .app_id = .{ .str = "dev.zed.Zed" }, .tag = 0b10 },
 
         .{ .app_id = .{ .str = "com.heroicgameslauncher.hgl" }, .tag = 0b100000 },
         .{ .app_id = .{ .str = "org.prismlauncher.PrismLauncher" }, .tag = 0b100000 },

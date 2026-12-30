@@ -1,15 +1,9 @@
 {
-  fuzzel,
-  grim,
   lib,
-  slurp,
-  stdenvNoCC,
-  swaybg,
-  writeShellScriptBin,
-  withGui ? false,
+  pkgs,
 }:
 
-stdenvNoCC.mkDerivation (finalAttrs: let
+let
   inherit (builtins)
     attrNames
     filter
@@ -17,40 +11,12 @@ stdenvNoCC.mkDerivation (finalAttrs: let
     readFile;
 
   inherit (lib)
-    concatMapStringsSep
-    hasSuffix
+    genAttrs
+    makeScope
     removeSuffix;
 
-  programsCli = [];
-  programsGui = programsCli ++ [
-    fuzzel
-    grim
-    slurp
-    swaybg
-  ];
-
-  scriptsCli = scripts "cli" programsCli;
-  scriptsGui = scripts "gui" programsGui;
-
-  scripts = dir: path: map
-    (x: writeShellScriptBin
-      (removeSuffix ".sh" x)
-      ''
-      PATH=${concatMapStringsSep ":" (x: "${toString x}/bin") path}:$PATH
-      ${readFile ./${dir}/${x}}
-      '')
-    (filter (y: hasSuffix ".sh" y) (attrNames (readDir ./${dir})));
-in {
-  pname = "scripts";
-  version = "1.0.0";
-
-  src = ./.;
-
-  buildInputs = if withGui then programsGui else programsCli;
-
-  installPhase = ''
-  mkdir -p $out/bin
-  ${concatMapStringsSep "\n" (x: "cp ${x}/bin/* $out/bin/") scriptsCli}
-  ${if withGui then "${concatMapStringsSep "\n" (x: "cp ${x}/bin/* $out/bin/") scriptsGui}" else ""}
-  '';
-})
+  scripts-packages = _: genAttrs (map
+    (x: removeSuffix ".sh" x)
+    (filter (x: x != "default.nix") (attrNames (readDir ./.))))
+    (name: pkgs.writeShellScriptBin "${name}" "${readFile ./${name}.sh}");
+in makeScope pkgs.newScope scripts-packages
